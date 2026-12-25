@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nova - Astronomical Transient Classifier</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div><h1>Nova</h1><p class="subtitle">Supernova Classification Using Machine Learning</p></div>
+    <nav>
+      <button id="observationsTab" class="active">Object explorer</button>
+      <button id="modelsTab">Model performance</button>
+    </nav>
+    <span id="status">Loading...</span>
+  </header>
+  <main>
+    <section id="observations">
+      <aside class="filters">
+        <label for="source">Source</label>
+        <select id="source">
+          <option value="historical">Held-out test objects</option>
+          <option value="recent">Recent ZTF objects</option>
+        </select>
+        <label for="filter">Classification</label>
+        <select id="filter">
+          <option value="all">All objects</option>
+          <option value="Supernova-like">Supernova-like</option>
+          <option value="AGN-like">AGN-like</option>
+          <option value="Insufficient observations">Insufficient data</option>
+        </select>
+        <button id="refresh">Refresh observations</button>
+        <h2>Objects</h2>
+        <select id="objects" aria-label="Select astronomical object"></select>
+      </aside>
+      <div class="content">
+        <div class="heading">
+          <h2 id="objectName">Select an object</h2>
+          <a id="sourceLink" target="_blank" rel="noopener" hidden>Source observations ↗</a>
+        </div>
+        <p id="notice" class="muted" role="status">Retrieving astronomical observations...</p>
+        <div class="panel statistics">
+          <h2>Object summary</h2>
+          <dl id="details"></dl>
+          <p class="muted" id="interpretation">Model scores are exploratory, not confirmed discoveries.</p>
+        </div>
+        <div class="plots">
+          <div class="panel">
+            <h2>Light curve</h2>
+            <canvas id="curve" width="540" height="350" aria-label="Brightness measurements over time"></canvas>
+            <div class="legend"><span class="point green"></span> g band <span class="point red"></span> r band</div>
+            <p class="muted">Positive difference-image magnitude; smaller values are brighter. First 90 days of usable detections.</p>
+          </div>
+          <div class="panel">
+            <h2>Sky coordinates</h2>
+            <canvas id="sky" width="540" height="350" aria-label="Sky coordinates of the selected sample"></canvas>
+            <div class="legend"><span class="point orange"></span> Supernova-like <span class="point blue"></span> AGN-like <span class="point gray"></span> Insufficient data</div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Model inputs</h2>
+          <dl id="features"></dl>
+        </div>
+      </div>
+    </section>
+    <section id="models" hidden>
+      <h2>Model evaluation</h2>
+      <p class="muted" id="trainingSummary"></p>
+      <div id="split" class="statistics panel"></div>
+      <div class="panel">
+        <h2>Held-out test performance</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Model</th><th>Accuracy</th><th>Balanced accuracy</th><th>SN precision</th><th>SN recall</th><th>SN F1</th><th>ROC AUC</th></tr></thead>
+            <tbody id="comparison"></tbody>
+          </table>
+        </div>
+        <p class="muted" id="selectedModel"></p>
+      </div>
+      <div class="plots">
+        <div class="panel">
+          <h2>Confusion matrix</h2>
+          <p class="muted">Rows: known class. Columns: model prediction.</p>
+          <table id="confusion"></table>
+        </div>
+        <div class="panel">
+          <h2>Feature importance</h2>
+          <div id="importance"></div>
+        </div>
+      </div>
+      <p class="muted">Objects were split before training. The model was selected using validation balanced accuracy, and evaluated on a separate test set. Training labels cover nuclear transient candidates only.</p>
+    </section>
+  </main>
+  <footer>
+    <a href="https://science.alerce.online/" target="_blank" rel="noopener">ZTF observations via ALeRCE</a>
+    <a href="https://doi.org/10.5281/zenodo.21628415" target="_blank" rel="noopener">Label catalog: Anilkumar et al. (2026)</a>
+    <span>Educational classifier · Supernova vs AGN only</span>
+  </footer>
+</body>
+</html>

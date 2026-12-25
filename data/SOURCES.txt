@@ -1,0 +1,19 @@
+Nova training labels are a sampled subset (800 objects of each binary class)
+of Anilkumar, V., van Velzen, S., Kowalski, M., and Reusch, S. (2026).
+ZTF forced-photometry light curves of nuclear transient candidates.
+https://doi.org/10.5281/zenodo.21628415 — CC BY 4.0.
+Original SN and SLSN labels were grouped as Supernova; AGN retained as AGN.
+Other classes are excluded.
+
+Photometry and recent object metadata are from the public Zwicky Transient
+Facility (ZTF) dataset, accessed via the ALeRCE broker TAP and object API:
+https://science.alerce.online/services/accessing-data-tap/
+https://science.alerce.online/services/ztf-database-api/
+https://www.ztf.caltech.edu/
+Observations are actual survey measurements, not simulations. The training
+sample retains selected positive difference-image detections in g and r bands.
+The original catalog classifications are used as labels, not model inputs.
+
+The model is an educational binary classifier trained on bright nuclear
+transient candidates. It cannot confirm discoveries, classify every kind of
+variable object, or provide calibrated probabilities for the full alert stream.
